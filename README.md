@@ -109,17 +109,4 @@ npm run test:e2e
 
 Tests cover the 70/30 seed, employer matching, limits, missing/unknown/duplicate/negative/wrong-plan cases, malformed CSV, HTTP role boundaries, replay, invalid correction, independent approval, revision conflicts, audit history and report output. The browser scenario covers login, filtering, submission and approval. GitHub Actions configuration runs build/tests/browser scenario where workflow permissions allow.
 
-## 5. Interview quick sheet
-
-**30-second overview:** “PlanBridge is an independent retirement-operations prototype. I wanted to explore how payroll contribution data can be validated and reconciled against a separate enrollment snapshot. It has a typed React UI, REST API, deterministic rules in TypeScript, PostgreSQL persistence, reviewer workflows, and an audit trail. I used synthetic records and public IRS concepts instead of employer data.”
-
-- **Why TypeScript and Zod?** TypeScript helps during development; Zod checks unknown data at runtime before handling it. The domain-specific validation is separate from parsing so changing a rule doesn't require changing UI.
-- **How is money handled?** Decimal text becomes exact integer cents, percentages are basis points, and the engine rounds at explicitly chosen steps. No binary floating-point accumulation of dollars.
-- **Why a database?** Constraints, indexing, transactional writes, pagination, audit persistence and grouped reporting. Embedded PostgreSQL removes setup friction; real PostgreSQL is an optional deployment mode.
-- **How is import idempotent?** Unique SHA-256 fingerprint of normalized batch rows. Reordered rows normalize to the same fingerprint. A different dataset is a new independent snapshot; not a real replacement/remittance pipeline.
-- **How do roles work?** API reads an opaque session cookie, checks the simulated actor's permission and state before writing. No reliance on disabled UI buttons. Role selection is deliberately open for demo use; it is not enterprise authentication.
-- **How does it handle concurrency?** The update transaction locks the case and checks its revision number. A stale second request gets HTTP 409, and an audit event is committed with the state change.
-- **How would it scale?** Use streaming ingestion and staging/bulk INSERT, queues for large batches, composite indexes tuned from query plans, and a stronger identity/authorization model. The current demo moves data through one bounded transaction; no production throughput claims.
-- **What would you improve?** Real OIDC/RBAC, secure signed documents, effective-dated elections, catch-up and plan-specific policy engine, row-level multi-tenant partitioning, formal adjustment and settlement ledgers, observability and backup/recovery tested in a production-like environment.
-
-**Ownership note:** This is an AI-assisted personal prototype, not work delivered for an employer. Review the source and run tests; describe the design decisions and actual modifications you can explain. The 100 synthetic participants illustrate behavior, not measured real customer impact or a complete regulatory implementation.
+**Project scope:** This is an AI-assisted personal prototype using synthetic participants. It is not measured real customer impact or a complete regulatory implementation.
