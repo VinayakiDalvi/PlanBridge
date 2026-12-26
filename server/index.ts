@@ -1,0 +1,10 @@
+import 'dotenv/config';
+import {openStore,init,seed} from './db.js';
+import {makeApp} from './app.js';
+const db=await openStore();
+await init(db);
+await seed(db);
+const port=Number(process.env.PORT??3001);
+const server=makeApp(db).listen(port,()=>console.log('PlanBridge API listening on http://localhost:'+port));
+const shutdown=()=>server.close(()=>{void db.close().then(()=>process.exit(0))});
+process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);

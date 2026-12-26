@@ -4,6 +4,8 @@
 
 An independent, AI-assisted full-stack portfolio prototype for an institutional retirement plan operations team. PlanBridge turns a fictional payroll contribution file into validated records, routes discrepancies, and produces a reconciliation report and audit trail. It is not affiliated with any employer, is not a production financial system, and performs no actual transactions. All institutions, employee records and plan-specific match configurations are invented.
 
+![PlanBridge dashboard with fictional data](docs/dashboard.png)
+
 ## 1. Run it
 
 Requires Node.js 24+ and npm. No cloud account, API key, or tenant is required.

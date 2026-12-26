@@ -1,0 +1,21 @@
+import {test,expect} from '@playwright/test';
+test('payroll submits correction and independent reviewer approves',async({page})=>{
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('/');
+ await page.getByRole('button',{name:/Payroll analyst/}).click();
+ await expect(page.getByText('70',{exact:true}).first()).toBeVisible();
+ if(process.env.PB_CAPTURE_SCREENSHOT)await page.screenshot({path:'docs/dashboard.png',fullPage:false});
+ await page.getByRole('button',{name:'Open',exact:true}).click();
+ await page.getByRole('button',{name:'Details ↗'}).first().click();
+ await page.getByLabel('Correction rationale').fill('Compared against the fictional enrollment snapshot.');
+ await page.getByRole('button',{name:'Submit for independent review'}).click();
+ await expect(page.getByRole('dialog').getByText('In review',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Close details'}).click();
+ await page.getByLabel('Demo role').selectOption('reviewer');
+ await page.getByRole('button',{name:'In review',exact:true}).click();
+ await page.getByRole('button',{name:'Details ↗'}).first().click();
+ await page.getByLabel('Reviewer rationale').fill('Confirmed the expected employee contribution.');
+ await page.getByRole('button',{name:'Approve correction'}).click();
+ await expect(page.getByRole('dialog').getByText('Resolved',{exact:true})).toBeVisible();
+ await expect(page.getByText('Correction approved',{exact:true})).toBeVisible();
+});
